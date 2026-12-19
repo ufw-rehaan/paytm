@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --paytm-navy: #002E6E;
+  --paytm-navy-dark: #001F4D;
+  --paytm-cyan: #00BAF2;
+  --paytm-cyan-hover: #00A3D6;
+  --paytm-ice: #EBF8FE;
+  --paytm-bg: #F4F7FB;
+  --paytm-surface: #FFFFFF;
+  --paytm-border: #E2EAF2;
+  --paytm-ink: #0F172A;
+  --paytm-muted: #64748B;
+  --paytm-success: #16A34A;
+  --paytm-warning: #D97706;
+}
+
+@theme inline {
+  --color-paytm-navy: var(--paytm-navy);
+  --color-paytm-navy-dark: var(--paytm-navy-dark);
+  --color-paytm-cyan: var(--paytm-cyan);
+  --color-paytm-cyan-hover: var(--paytm-cyan-hover);
+  --color-paytm-ice: var(--paytm-ice);
+  --color-paytm-bg: var(--paytm-bg);
+  --color-paytm-surface: var(--paytm-surface);
+  --color-paytm-border: var(--paytm-border);
+  --color-paytm-ink: var(--paytm-ink);
+  --color-paytm-muted: var(--paytm-muted);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--paytm-bg);
+  color: var(--paytm-ink);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

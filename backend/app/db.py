@@ -6,6 +6,7 @@ db = _client[settings.MONGO_DB]
 
 policies_col = db["policies"]
 posps_col = db["posps"]
+posp_bookings_col = db["posp_bookings"]
 sessions_col = db["wa_sessions"]
 endorsements_col = db["endorsements"]
 claims_col = db["claims"]

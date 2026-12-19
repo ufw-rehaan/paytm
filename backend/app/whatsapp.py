@@ -114,3 +114,25 @@ async def send_document(to: str, link: str, filename: str, caption: str = "") ->
             },
         }
     )
+
+
+async def send_cta_url(to: str, body: str, display_text: str, url: str) -> dict[str, Any]:
+    return await send_whatsapp_payload(
+        {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": to,
+            "type": "interactive",
+            "interactive": {
+                "type": "cta_url",
+                "body": {"text": body},
+                "action": {
+                    "name": "cta_url",
+                    "parameters": {
+                        "display_text": display_text[:20],
+                        "url": url,
+                    },
+                },
+            },
+        }
+    )

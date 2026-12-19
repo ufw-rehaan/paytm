@@ -2,6 +2,8 @@ from datetime import datetime, timezone
 import uuid
 from bson import ObjectId
 from app.db import policies_col, sessions_col, claims_col, normalize_mobile
+from app.b2b_posp import handle_b2b_state
+from app.endorsements import start_endorsement_flow, handle_endorsement_state
 from app.garages import find_nearest_garages, find_nearest_hospitals
 from app.i18n import INDIAN_LANGUAGES, LANG_MAP, translate_crisp
 from app import whatsapp
@@ -186,9 +188,34 @@ async def handle_incoming_message(msg: dict) -> list[dict]:
             return [{"type": "list", "body": body, "wa_response": res}]
 
         if interactive_id == "b2c_endorsements" or "endorsement" in text_body.lower():
-            body = _t("B2C Endorsement flow selected (no email required). Type *reset* anytime.", lang)
-            res = await whatsapp.send_text(from_raw, body)
-            return [{"type": "text", "body": body, "wa_response": res}]
+            return await start_endorsement_flow(from_raw, mobile, lang)
+
+    if state.startswith("b2b_"):
+        handled = await handle_b2b_state(
+            state=state,
+            session=session,
+            msg=msg,
+            from_raw=from_raw,
+            mobile=mobile,
+            lang=lang,
+            text_body=text_body,
+            interactive_id=interactive_id,
+        )
+        if handled is not None:
+            return handled
+
+    if state.startswith("endorsement_"):
+        handled = await handle_endorsement_state(
+            state=state,
+            session=session,
+            from_raw=from_raw,
+            mobile=mobile,
+            lang=lang,
+            text_body=text_body,
+            interactive_id=interactive_id,
+        )
+        if handled is not None:
+            return handled
 
     # 5. B2C Claim -> Policy Selected (branch Motor vs Health)
     if state == "b2c_claim_select_policy" and interactive_id.startswith("claim_pol_"):
