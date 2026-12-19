@@ -1,5 +1,9 @@
 export const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:8000";
 
+const DEFAULT_HEADERS: Record<string, string> = {
+  "ngrok-skip-browser-warning": "true",
+};
+
 export interface PolicyDoc {
   _id: string;
   PolicyNumber: string;
@@ -54,7 +58,10 @@ export interface ClaimRecord {
 }
 
 export async function fetchPolicies(mobile = "8118895059"): Promise<{ count: number; policies: PolicyDoc[] }> {
-  const res = await fetch(`${API_BASE}/api/policies?mobile=${encodeURIComponent(mobile)}`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/policies?mobile=${encodeURIComponent(mobile)}`, {
+    cache: "no-store",
+    headers: DEFAULT_HEADERS,
+  });
   if (!res.ok) throw new Error("Failed to fetch policies");
   return res.json();
 }
@@ -78,7 +85,10 @@ export async function createClaim(payload: {
 
 export async function fetchClaims(mobile?: string): Promise<{ claims: ClaimRecord[] }> {
   const qs = mobile ? `?mobile=${encodeURIComponent(mobile)}` : "";
-  const res = await fetch(`${API_BASE}/api/claims${qs}`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/claims${qs}`, {
+    cache: "no-store",
+    headers: DEFAULT_HEADERS,
+  });
   if (!res.ok) throw new Error("Failed to fetch claims");
   return res.json();
 }
@@ -140,7 +150,10 @@ export async function createEndorsement(payload: {
 
 export async function fetchEndorsements(mobile?: string): Promise<{ endorsements: EndorsementRecord[] }> {
   const qs = mobile ? `?mobile=${encodeURIComponent(mobile)}` : "";
-  const res = await fetch(`${API_BASE}/api/endorsements${qs}`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/endorsements${qs}`, {
+    cache: "no-store",
+    headers: DEFAULT_HEADERS,
+  });
   if (!res.ok) throw new Error("Failed to fetch endorsements");
   return res.json();
 }
@@ -207,7 +220,10 @@ export interface PospBookingsResponse {
 }
 
 export async function fetchPosps(): Promise<{ posps: PospRecord[] }> {
-  const res = await fetch(`${API_BASE}/api/posps`, { cache: "no-store" });
+  const res = await fetch(`${API_BASE}/api/posps`, {
+    cache: "no-store",
+    headers: DEFAULT_HEADERS,
+  });
   if (!res.ok) throw new Error("Failed to fetch POSPs");
   return res.json();
 }
@@ -241,7 +257,7 @@ export async function approvePosp(pospId: string): Promise<PospRecord> {
 export async function fetchPospBookings(pospCode = "PTM-POSP-1042"): Promise<PospBookingsResponse> {
   const res = await fetch(
     `${API_BASE}/api/posp/bookings?posp_code=${encodeURIComponent(pospCode)}`,
-    { cache: "no-store" }
+    { cache: "no-store", headers: DEFAULT_HEADERS }
   );
   if (!res.ok) throw new Error("Failed to fetch POSP bookings");
   return res.json();
